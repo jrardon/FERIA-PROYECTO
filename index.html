@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toque de Limón | Galletas Artesanales en La Ceiba</title>
+  <meta name="description" content="Landing page de Toque de Limón, galletas artesanales en La Ceiba. Pedido demostrativo, catálogo, beneficios y contacto." />
+  <style>
+    :root {
+      --bg: #fffef6;
+      --bg-strong: #fffbe3;
+      --card: rgba(255, 255, 246, 0.92);
+      --text: #213118;
+      --muted: #55624a;
+      --primary: #9fcf2a;
+      --primary-dark: #7bb018;
+      --accent: #8a6b2f;
+      --border: rgba(106, 92, 50, 0.12);
+      --shadow: 0 18px 40px rgba(33, 49, 24, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(159, 207, 42, 0.12), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(255, 243, 160, 0.32), transparent 24%),
+        linear-gradient(180deg, #fffef6 0%, #fffbe8 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 250, 244, 0.72);
+      border-bottom: 1px solid rgba(122, 79, 47, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #fffef6, #f6f9d0);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(33, 49, 24, 0.06);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .menu a:hover {
+      color: var(--primary-dark);
+    }
+
+    .hero {
+      position: relative;
+      padding: 12px 0;
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: start;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+      min-height: 100%;
+    }
+
+    /* Left column uses natural height so no internal scrollbar */
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 28px rgba(104, 66, 25, 0.06);
+    }
+
+    .hero h1 {
+      margin: 18px 0 16px;
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      max-width: 10ch;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 16px 32px rgba(123, 176, 24, 0.22);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--border);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(104, 66, 25, 0.05);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(255, 255, 246, 0.95), rgba(255, 251, 232, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(159, 207, 42, 0.10), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(138, 107, 47, 0.06), transparent 22%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.36), transparent);
+      border-radius: 26px;
+      z-index: -1;
+    }
+
+    .panel-image {
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 320px;
+      background:
+        linear-gradient(135deg, rgba(159, 207, 42, 0.10), rgba(255, 255, 255, 0.03)),
+        url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=80') center/cover;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      position: relative;
+    }
+
+    .panel-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(122, 79, 47, 0.1);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      max-width: 220px;
+    }
+
+    .panel-badge strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .panel-badge span {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.6;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 16px 34px rgba(104, 66, 25, 0.08);
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(159, 207, 42, 0.12), rgba(255, 255, 255, 0.9));
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .product-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .product-item {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    .product-item img {
+      width: 88px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .product-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .product-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      white-space: nowrap;
+    }
+
+    .order-box {
+      position: relative;
+      top: 0;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 246, 0.94), rgba(255, 251, 232, 0.94));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .order-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.28rem;
+    }
+
+    .order-box p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(122, 79, 47, 0.16);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font: inherit;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(159, 207, 42, 0.45);
+      box-shadow: 0 0 0 4px rgba(159, 207, 42, 0.12);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .summary {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px dashed rgba(122, 79, 47, 0.2);
+    }
+
+    .summary strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .summary p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .summary-total {
+      margin-top: 12px;
+      font-size: 1.02rem;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .checkout-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .message {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      min-height: 1.4em;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-card strong {
+      font-size: 1.05rem;
+    }
+
+    .footer {
+      padding: 34px 0 48px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .floating-order {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 0;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 18px 38px rgba(229, 123, 31, 0.3);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .floating-order span {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 0.7s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.32s; }
+    .delay-4 { animation-delay: 0.42s; }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .order-box {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu {
+        gap: 12px;
+      }
+
+      .menu a {
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero h1 {
+        max-width: none;
+      }
+
+      .product-item {
+        grid-template-columns: 1fr;
+      }
+
+      .product-item img {
+        width: 100%;
+        height: 190px;
+      }
+
+      .price {
+        justify-self: start;
+      }
+
+      .floating-order {
+        left: 18px;
+        right: 18px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <img
+          class="brand-logo"
+          src="images/logo.jpeg"
+          alt="Logo de Toque de Limón"
+          id="brandLogo"
+          width="54"
+          height="54"
+          loading="eager"
+        />
+        <div>
+          <strong>Toque de Limón</strong>
+          <span>Galletas artesanales en La Ceiba</span>
+        </div>
+      </div>
+      <nav class="menu" aria-label="Navegación principal">
+        <!-- <a href="#beneficios">Beneficios</a>
+        <a href="#sabores">Sabores</a> -->
+        <a href="#pedido">Pedido</a>
+        <!-- <a href="#contacto">Contacto</a> -->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="pedido">
+      <div class="container hero-grid">
+        <div>
+          <!-- <div class="eyebrow reveal">Hechas a mano con sabor casero y presentación premium</div> -->
+          <h1 class="reveal delay-1">Toque de Limón — Galletas artesanales en La Ceiba</h1>
+          <!-- <p class="reveal delay-2">Pedidos rápidos y personalizados. Rellena el formulario y copia el mensaje listo para enviar por WhatsApp o tu canal preferido.</p> -->
+          <div class="hero-actions reveal delay-3">
+            <a class="btn btn-primary" href="#pedido">Pedir ahora</a>
+          </div>
+        </div>
+
+        <aside class="order-box reveal delay-2">
+          <h3>Haz tu pedido</h3>
+          <p>Completa el formulario y genera el resumen de pedido en segundos.</p>
+
+          <form id="orderForm">
+            <div class="field">
+              <label for="customerName">Nombre</label>
+              <input id="customerName" name="customerName" type="text" placeholder="Tu nombre" required minlength="2" />
+            </div>
+            <div class="field">
+              <label for="phone">Teléfono</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="Ej. 9999-9999" required pattern="[0-9]{4}-[0-9]{4}|[0-9]{8}" />
+            </div>
+            <div class="field">
+              <label for="product">Sabor</label>
+              <select id="product" name="product" required>
+                <option value="Limón Natural" data-price="65">Limón Natural - L 65</option>
+                <!-- <option value="Chispas de chocolate" data-price="160">Chispas de chocolate - L 160</option>
+                <option value="Vainilla con canela" data-price="170">Vainilla con canela - L 170</option> -->
+              </select>
+            </div>
+            <div class="field">
+              <label for="quantity">Cantidad de cajas - (1 caja = 6 unidades)</label>
+              <input id="quantity" name="quantity" type="number" min="1" value="1" required />
+            </div>
+            <!-- Campo de notas opcionales eliminado -->
+
+            <div class="summary" id="summaryBox">
+              <strong>Resumen del pedido</strong>
+              <p id="summaryText">1 caja(s) de Limón glaseado</p>
+              <div class="summary-total" id="summaryTotal">Total: L 180</div>
+            </div>
+
+            <div class="checkout-actions">
+              <!-- <button class="btn btn-primary" type="submit">Generar pedido</button> -->
+              <button class="btn btn-primary" type="button" id="whatsappButton">Enviar Pedido por WhatsApp</button>
+            </div>
+            <div class="message" id="orderMessage" aria-live="polite"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Botón flotante eliminado a pedido del usuario -->
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> Toque de Limón. Galletas artesanales hechas con cariño en La Ceiba.
+    </div>
+  </footer>
+
+  <script>
+    const orderForm = document.getElementById('orderForm');
+    const productSelect = document.getElementById('product');
+    const quantityInput = document.getElementById('quantity');
+    const summaryText = document.getElementById('summaryText');
+    const summaryTotal = document.getElementById('summaryTotal');
+    const orderMessage = document.getElementById('orderMessage');
+    const whatsappButton = document.getElementById('whatsappButton');
+    const year = document.getElementById('year');
+
+    const money = new Intl.NumberFormat('es-HN', {
+      style: 'currency',
+      currency: 'HNL',
+      maximumFractionDigits: 0,
+    });
+
+    function getSelectedProduct() {
+      const option = productSelect.options[productSelect.selectedIndex];
+      return {
+        name: option.value,
+        price: Number(option.dataset.price || 0),
+      };
+    }
+
+    function updateSummary() {
+      const product = getSelectedProduct();
+      const quantity = Math.max(1, Number(quantityInput.value || 1));
+      const total = product.price * quantity;
+
+      summaryText.textContent = `${quantity} caja(s) de ${product.name}`;
+      summaryTotal.textContent = `Total: ${money.format(total)}`;
+      return { product, quantity, total };
+    }
+
+    function buildMessage() {
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const { product, quantity, total } = updateSummary();
+      return `Hola, soy ${name || 'un cliente'} y quiero hacer un pedido en Toque de Limón.\n\nProducto: ${product.name}\nCantidad: ${quantity} caja(s)\nTotal estimado: ${money.format(total)}\nTeléfono: ${phone || 'No agregado'}`;
+    }
+
+    function showMessage(text) {
+      orderMessage.textContent = text;
+    }
+
+    function validateName(){
+      const name = document.getElementById('customerName').value.trim();
+      if(name.length < 2){
+        showMessage('Por favor ingresa tu nombre (mínimo 2 caracteres).');
+        const el = document.getElementById('customerName');
+        el.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function validatePhone(){
+      const phone = document.getElementById('phone').value.trim();
+      if(phone.length === 0){
+        showMessage('Por favor ingresa tu teléfono.');
+        document.getElementById('phone').focus();
+        return false;
+      }
+      const re = /^(?:\d{4}-\d{4}|\d{8})$/;
+      if(!re.test(phone)){
+        showMessage('Formato de teléfono inválido. Usa 9999-9999 o 99999999.');
+        document.getElementById('phone').focus();
+        return false;
+      }
+      return true;
+    }
+
+    function validateForm(){
+      orderMessage.textContent = '';
+      if(!validateName()) return false;
+      if(!validatePhone()) return false;
+      return true;
+    }
+
+    productSelect.addEventListener('change', () => { updateSummary(); orderMessage.textContent = ''; });
+    quantityInput.addEventListener('input', () => { updateSummary(); orderMessage.textContent = ''; });
+    document.getElementById('customerName').addEventListener('input', () => { updateSummary(); orderMessage.textContent = ''; });
+    document.getElementById('phone').addEventListener('input', () => { updateSummary(); orderMessage.textContent = ''; });
+
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if(!validateForm()) return;
+      const message = buildMessage();
+      showMessage('Pedido generado. Usa "Enviar Pedido por WhatsApp" para compartirlo.');
+    });
+
+    whatsappButton.addEventListener('click', () => {
+      if(!validateForm()) return;
+      const message = buildMessage();
+      const encoded = encodeURIComponent(message);
+      // Abrir chat directo al número +50488870050 (sin signos ni espacios)
+      const waNumber = '50488870050';
+      const waUrl = `https://wa.me/${waNumber}?text=${encoded}`;
+      window.open(waUrl, '_blank');
+      showMessage('Se abrirá WhatsApp para enviar tu pedido.');
+    });
+
+    year.textContent = new Date().getFullYear();
+    updateSummary();
+
+    // Mostrar el formulario visible en pantallas de escritorio (ajusta scroll para centrarlo si es posible)
+    (function ensureFormVisible(){
+      const form = document.querySelector('.order-box');
+      if(!form) return;
+      if(window.innerWidth >= 900){
+        const r = form.getBoundingClientRect();
+        const available = window.innerHeight;
+        const topOffset = Math.max(24, Math.floor((available - r.height) / 2));
+        const target = window.scrollY + r.top - topOffset;
+        window.scrollTo({ top: target, behavior: 'auto' });
+        const firstInput = form.querySelector('input, select, textarea');
+        if(firstInput) firstInput.focus({ preventScroll: true });
+      }
+    })();
+
+  </script>
+</body>
+</html>
