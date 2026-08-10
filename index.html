@@ -41,6 +41,22 @@
         linear-gradient(180deg, #fffef6 0%, #fffbe8 100%);
     }
 
+    /* Fondo de página con imagen opaca desde carpeta images */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('images/fondo.jpg') center/cover no-repeat;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1; /* asegurar que contenido esté encima del fondo */
+    }
+
     a {
       color: inherit;
       text-decoration: none;
